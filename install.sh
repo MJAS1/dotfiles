@@ -32,30 +32,42 @@ readonly CONFIG_DIRS=(
     nvim
 )
 
+install_symlink()
+{
+    local source=$1 destination=$2
+    local backup suffix=0
+
+    if [[ -L "$destination" && "$destination" -ef "$source" ]]; then
+        echo "Already linked: $destination -> $source"
+        return
+    fi
+
+    if [[ -e "$destination" || -L "$destination" ]]; then
+        backup=$destination.bk
+        while [[ -e "$backup" || -L "$backup" ]]; do
+            suffix=$((suffix + 1))
+            backup=$destination.bk.$suffix
+        done
+
+        echo "Backing up $destination to $backup"
+        mv --no-clobber --no-target-directory "$destination" "$backup"
+    fi
+
+    ln --symbolic --no-target-directory "$source" "$destination"
+}
+
 install_dotfile()
 {
     local dotfile
     dotfile=.$(basename "$1")
-
-    if [ -e ~/"$dotfile" ]; then
-        echo "$dotfile already exists in home directory. Creating a backup to $dotfile.bk"
-        mv ~/"$dotfile" ~/"$dotfile.bk"
-    fi
-
-    ln --symbolic "$DIR/$1" ~/"$dotfile"
+    install_symlink "$DIR/$1" ~/"$dotfile"
 }
 
 install_configuration()
 {
     local config
     config=$(basename "$1")
-
-    if [ -e ~/.config/"$config" ]; then
-        echo "$config already exists in .config directory. Creating a backup to $config.bk"
-        mv ~/.config/"$config" ~/.config/"$config.bk"
-    fi
-
-    ln --symbolic "$DIR/config/$1" ~/.config/"$config"
+    install_symlink "$DIR/config/$1" ~/.config/"$config"
 }
 
 install_bin_files()
