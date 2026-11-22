@@ -1,55 +1,61 @@
-
 name: Test
 on:
   push:
-    branches: [ master ]
+    branches: [master]
   pull_request:
-    branches: [ master ]
+    branches: [master]
+
+permissions:
+  contents: read
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
-    - name: Create dummy files
-      run: |
-        touch ~/.bashrc ~/.gitconfig ~/.gitcongig_global ~/.aliases
-        touch ~/.tmux.conf ~/.env ~/.zshrc ~/.taskrc
-        mkdir -p ~/.zsh ~/.task ~/.config/i3 ~/.config/polybar ~/.config/kitty ~/.config/picom ~/.config/rofi
+      - name: Run ShellCheck
+        run: shellcheck install.sh
 
-    - name: Install dotfiles and default packages
-      run: echo -e "y\nY" | ./install.sh
+      - name: Verify dry run creates no files in the home directory
+        run: |
+          test_home="$RUNNER_TEMP/dotfiles-home"
+          mkdir -p "$test_home"
+          env HOME="$test_home" ./install.sh --dry-run
+          test -z "$(ls -A "$test_home")"
 
-    - name: Test that backups are created
-      run: |
-        test -f ~/.bashrc.bk
-        test -f ~/.gitconfig.bk
-        test -f ~/.aliases.bk
-        test -f ~/.tmux.conf.bk
-        test -f ~/.env.bk
-        test -f ~/.zshrc.bk
-        test -f ~/.taskrc
-        test -d ~/.zsh.bk
-        test -d ~/.task.bk
-        test -d ~/.config/i3.bk
-        test -d ~/.config/polybar.bk
-        test -d ~/.config/kitty.bk
-        test -d ~/.config/picom.bk
-        test -d ~/.config/rofi.bk
+      - name: Create dummy files
+        run: |
+          test_home="$RUNNER_TEMP/dotfiles-home"
+          mkdir -p "$test_home/.config/kitty" "$test_home/.zsh" "$test_home/.tmux/plugins/tpm"
+          touch "$test_home/.bashrc" "$test_home/.gitignore_global" "$test_home/.taskrc"
+          touch "$test_home/.config/kitty/kitty.conf" "$test_home/.tmux/plugins/tpm/tpm"
 
-    - name: Test that default packages were installed
-      run: |
-        command -v zsh
-        command -v powerline
-        command -v tmux
+      - name: Install dotfiles
+        run: echo n | env HOME="$RUNNER_TEMP/dotfiles-home" ./install.sh
 
-    - name: Test that fonts were installed
-      run: |
-        fc-list | grep --quiet "MesloLGS"
+      - name: Verify symlinks, backups, and fonts
+        run: |
+          test_home="$RUNNER_TEMP/dotfiles-home"
+          test "$(readlink "$test_home/.bashrc")" = "$GITHUB_WORKSPACE/shell/bashrc"
+          test "$(readlink "$test_home/.zsh")" = "$GITHUB_WORKSPACE/zsh"
+          test "$(readlink "$test_home/.config/kitty")" = "$GITHUB_WORKSPACE/config/kitty"
+          test "$(readlink "$test_home/bin/tat")" = "$GITHUB_WORKSPACE/bin/tat"
+          test -f "$test_home/.bashrc.bk"
+          test -f "$test_home/.gitignore_global.bk"
+          test -f "$test_home/.taskrc.bk"
+          test -f "$test_home/.config/kitty.bk/kitty.conf"
+          test -d "$test_home/.zsh.bk"
+          cmp "$test_home/.fonts/MesloLGS NF Regular.ttf" "$GITHUB_WORKSPACE/fonts/MesloLGS NF Regular.ttf"
 
-
-    - name: Run shellcheck
-      run: |
-        shellcheck install.sh
+      - name: Check installer rerun
+        run: |
+          test_home="$RUNNER_TEMP/dotfiles-home"
+          echo n | env HOME="$test_home" ./install.sh
+          test ! -e "$test_home/.bashrc.bk.1"
+          test ! -e "$test_home/.config/kitty.bk.1"
+          test ! -L "$test_home/.zsh.bk/.zsh"
+          test ! -L "$GITHUB_WORKSPACE/zsh/.zsh"
