@@ -8,6 +8,7 @@ if [ -f ~/.zsh/antigen.zsh ]; then
     # Only autostart tmux if not running in ssh or in vscode
     if [ -z "$SSH_CLIENT" ] && [ "$TERM_PROGRAM" != "vscode" ] && command -v tmux &>/dev/null; then
         ZSH_TMUX_AUTOSTART=true
+        ZSH_TMUX_AUTOQUIT=false
         antigen bundle tmux
     fi
 
