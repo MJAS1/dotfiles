@@ -74,9 +74,6 @@ alias dpsa="docker ps -a"
 alias sv="source venv/bin/activate"
 alias ca="conda activate"
 
-# Misc
-alias bd="batdiff"
-
 # Create a temporary directory and cd to it
 tmpcd()
 {
