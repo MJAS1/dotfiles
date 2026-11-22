@@ -17,7 +17,7 @@ jobs:
       run: |
         touch ~/.bashrc ~/.gitconfig ~/.gitcongig_global ~/.aliases
         touch ~/.tmux.conf ~/.env ~/.zshrc ~/.taskrc
-        mkdir -p ~/.vim ~/.zsh ~/.task ~/.config/i3 ~/.config/polybar ~/.config/kitty ~/.config/picom ~/.config/rofi
+        mkdir -p ~/.zsh ~/.task ~/.config/i3 ~/.config/polybar ~/.config/kitty ~/.config/picom ~/.config/rofi
 
     - name: Install dotfiles and default packages
       run: echo -e "y\nY" | ./install.sh
@@ -31,7 +31,6 @@ jobs:
         test -f ~/.env.bk
         test -f ~/.zshrc.bk
         test -f ~/.taskrc
-        test -d ~/.vim.bk
         test -d ~/.zsh.bk
         test -d ~/.task.bk
         test -d ~/.config/i3.bk
