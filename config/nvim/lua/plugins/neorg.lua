@@ -6,12 +6,13 @@ return {
     },
     {
         "nvim-neorg/neorg",
-        dependencies = { "luarocks.nvim" },
+        dependencies = { "luarocks.nvim", "nvim-treesitter/nvim-treesitter" },
         config = function()
             require("neorg").setup({
                 load = {
                     ["core.defaults"] = {},
                     ["core.concealer"] = {},
+                    ["core.journal"] = {},
                     ["core.dirman"] = {
                         config = {
                             workspaces = {
@@ -26,6 +27,8 @@ return {
                 pattern = "norg",
                 callback = function()
                     vim.keymap.set("n", "<CR>", "<Plug>(neorg.esupports.hop.hop-link)", { buffer = true })
+                    vim.keymap.set("n", "<M-.>", "<Plug>(neorg.treesitter.next.link)", { buffer = true })
+                    vim.keymap.set("n", "<M-,>", "<Plug>(neorg.treesitter.previous.link)", { buffer = true })
                 end,
             })
         end,

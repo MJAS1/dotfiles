@@ -19,7 +19,8 @@ return {
             ensure_installed = {
                 'bashls',
                 'pyright',
-                'rust_analyzer'
+                'rust_analyzer',
+                'clangd',
             },
             automatic_installation = true,
         })

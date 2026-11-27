@@ -57,9 +57,10 @@ return {
     -- used to enable autocompletion (assign to every lsp server config)
     local capabilities = cmp_nvim_lsp.default_capabilities()
 
-    vim.lsp.config('ccls', {
+    vim.lsp.config('clangd', {
       capabilities = capabilities,
       on_attach = on_attach,
+      cmd = { 'clangd', '--background-index' },
     })
 
     vim.lsp.config('pyright', {
@@ -72,8 +73,14 @@ return {
       on_attach = on_attach,
     })
 
+    vim.lsp.config('ts_ls', {
+      capabilities = capabilities,
+      on_attach = on_attach,
+    })
+
     vim.lsp.enable('pyright')
     vim.lsp.enable('bashls')
-    vim.lsp.enable('ccls')
+    vim.lsp.enable('clangd')
+    vim.lsp.enable('ts_ls')
   end,
 }
