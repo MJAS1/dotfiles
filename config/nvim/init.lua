@@ -8,6 +8,8 @@ vim.opt.softtabstop=4
 vim.opt.shiftwidth=4
 vim.opt.expandtab=true
 vim.opt.autoindent=true
+vim.opt.clipboard = 'unnamedplus'
+vim.opt.mouse = 'a'
 
 vim.opt.number=true
 vim.opt.relativenumber=true
@@ -44,6 +46,10 @@ vim.keymap.set('v', '<leader>y', '"+y')
 vim.keymap.set('n', '<leader>yy', '"+yy')
 vim.keymap.set('n', '<leader>p', '"+p')
 vim.keymap.set('n', '<leader>P', '"+P')
+vim.keymap.set('x', '<LeftRelease>', '<LeftRelease>"+ygv', {
+  silent = true,
+  desc = 'Copy mouse selection to clipboard',
+})
 vim.keymap.set('n', '<leader><leader>', 'za')
 
 vim.keymap.set('t', '<Esc>', '<C-\\><C-n>')
