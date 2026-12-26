@@ -90,5 +90,8 @@ pane_outer_borders = false
 pane_gaps = false
 prompt_new_tab_name = false
 
+[ui.sound]
+enabled = false
+
 [theme.custom]
 accent = "#d7af00"
