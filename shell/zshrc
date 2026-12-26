@@ -5,13 +5,6 @@ stty -ixon
 if [ -f ~/.zsh/antigen.zsh ]; then
     source ~/.zsh/antigen.zsh
 
-    # Only autostart tmux if not running in ssh or in vscode
-    if [ -z "$SSH_CLIENT" ] && [ "$TERM_PROGRAM" != "vscode" ] && command -v tmux &>/dev/null; then
-        ZSH_TMUX_AUTOSTART=true
-        ZSH_TMUX_AUTOQUIT=false
-        antigen bundle tmux
-    fi
-
     antigen bundle Aloxaf/fzf-tab
     antigen bundle zsh-users/zsh-autosuggestions
     antigen bundle zsh-users/zsh-syntax-highlighting
@@ -120,3 +113,12 @@ zstyle :compinstall filename '$HOME/.zshrc'
 autoload -Uz compinit
 compinit
 # End of lines added by compinstall
+
+# Start Herdr automatically in local terminals.
+if [[ -t 0 && -t 1 && -z ${ZSH_EXECUTION_STRING:-} &&
+      ${HERDR_AUTOSTART:-true} == true && -z ${_herdr_autostarted:-} && -z ${HERDR_ENV:-} &&
+      -z ${SSH_CONNECTION:-} && ${TERM_PROGRAM:-} != vscode ]] &&
+      command -v herdr >/dev/null; then
+    _herdr_autostarted=1
+    command herdr
+fi
