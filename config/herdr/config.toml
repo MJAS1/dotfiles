@@ -1,0 +1,94 @@
+onboarding = false
+
+[terminal]
+new_cwd = "follow"
+
+[keys]
+prefix = "ctrl+a"
+detach = ["prefix+d", "prefix+q"]
+reload_config = "prefix+r"
+goto = ["prefix+ctrl+k", "prefix+g"]
+new_workspace = ["prefix+ctrl+n", "prefix+shift+n"]
+previous_workspace = "alt+p"
+next_workspace = "alt+n"
+last_pane = "prefix+backspace"
+
+new_tab = ["prefix+ctrl+c", "prefix+c"]
+previous_tab = ["alt+h", "prefix+p"]
+next_tab = ["alt+l", "prefix+n"]
+move_tab_previous = "alt+minus"
+move_tab_next = "alt+plus"
+
+split_vertical = "prefix+v"
+split_horizontal = "prefix+minus"
+focus_pane_left = "prefix+h"
+focus_pane_down = "prefix+j"
+focus_pane_up = "prefix+k"
+focus_pane_right = "prefix+l"
+copy_mode = ["alt+enter", "prefix+["]
+resize_mode = "prefix+shift+r"
+resize_pane_left = "prefix+shift+h"
+resize_pane_down = "prefix+shift+j"
+resize_pane_up = "prefix+shift+k"
+resize_pane_right = "prefix+shift+l"
+swap_pane_left = ""
+swap_pane_down = ""
+swap_pane_up = ""
+swap_pane_right = ""
+
+[[keys.command]]
+key = "ctrl+h"
+type = "shell"
+command = '"$HOME/bin/herdr-navigate" left'
+description = "Move left across Neovim and Herdr"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "shell"
+command = '"$HOME/bin/herdr-navigate" down'
+description = "Move down across Neovim and Herdr"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "shell"
+command = '"$HOME/bin/herdr-navigate" up'
+description = "Move up across Neovim and Herdr"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "shell"
+command = '"$HOME/bin/herdr-navigate" right'
+description = "Move right across Neovim and Herdr"
+
+[[keys.command]]
+key = "prefix+ctrl+l"
+type = "shell"
+command = 'herdr pane send-keys "$HERDR_ACTIVE_PANE_ID" ctrl+l'
+description = "Send Ctrl+L to the pane (clear screen in the shell)"
+
+[[keys.command]]
+key = "alt+w"
+type = "popup"
+command = 'exec "${SHELL:-sh}"'
+description = "Open scratch shell"
+
+[[keys.command]]
+key = "alt+g"
+type = "popup"
+command = "git graph"
+description = "Show Git graph"
+
+[[keys.command]]
+key = "alt+shift+b"
+type = "popup"
+command = "bluetoothctl"
+description = "Open Bluetooth console"
+
+[ui]
+tab_bar_position = "bottom"
+pane_outer_borders = false
+pane_gaps = false
+prompt_new_tab_name = false
+
+[theme.custom]
+accent = "#d7af00"

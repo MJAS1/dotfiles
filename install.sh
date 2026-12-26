@@ -34,6 +34,7 @@ readonly CONFIG_DIRS=(
 
 readonly BIN_FILES=("$DIR"/bin/*)
 readonly FONT_FILES=("$DIR"/fonts/*)
+readonly HERDR_CONFIG="$DIR/config/herdr/config.toml"
 dry_run=false
 
 run()
@@ -65,7 +66,7 @@ validate_sources()
         fi
     done
 
-    for path in "${BIN_FILES[@]}" "${FONT_FILES[@]}"; do
+    for path in "${BIN_FILES[@]}" "${FONT_FILES[@]}" "$HERDR_CONFIG"; do
         if [[ ! -f "$path" ]]; then
             printf 'Expected a regular file: %s\n' "$path" >&2
             return 1
@@ -127,11 +128,11 @@ install_default_packages()
 {
     if command -v apt-get >/dev/null 2>&1; then
         sudo apt update
-        sudo apt install zsh powerline tmux fzf kitty picom rofi ruby neovim ripgrep
+        sudo apt install zsh powerline tmux fzf kitty picom rofi ruby neovim ripgrep jq
     elif command -v dnf >/dev/null 2>&1; then
-        sudo dnf install zsh tmux-powerline tmux fzf kitty picom rofi ruby neovim ripgrep
+        sudo dnf install zsh tmux-powerline tmux fzf kitty picom rofi ruby neovim ripgrep jq
     elif command -v pacman >/dev/null 2>&1; then
-        sudo pacman -S zsh powerline tmux fzf kitty picom rofi ruby neovim ripgrep
+        sudo pacman -S zsh powerline tmux fzf kitty picom rofi ruby neovim ripgrep jq
     else
         echo "Could not determine package manager. Packages not installed" >&2
     fi
@@ -208,6 +209,9 @@ main()
     for configuration in "${CONFIG_DIRS[@]}"; do
         install_configuration "$configuration"
     done
+
+    run mkdir -p ~/.config/herdr
+    install_symlink "$HERDR_CONFIG" ~/.config/herdr/config.toml
 
     install_bin_files
     install_fonts
