@@ -66,7 +66,7 @@ validate_sources()
         fi
     done
 
-    for path in "${BIN_FILES[@]}" "${FONT_FILES[@]}" "$HERDR_CONFIG"; do
+    for path in "${BIN_FILES[@]}" "${FONT_FILES[@]}" "$HERDR_CONFIG" "$DIR/config/herdr/herdr-plugin.toml"; do
         if [[ ! -f "$path" ]]; then
             printf 'Expected a regular file: %s\n' "$path" >&2
             return 1
@@ -212,6 +212,11 @@ main()
 
     run mkdir -p ~/.config/herdr
     install_symlink "$HERDR_CONFIG" ~/.config/herdr/config.toml
+    if command -v herdr >/dev/null 2>&1; then
+        run herdr plugin link "$DIR/config/herdr" --enabled
+    else
+        echo "After installing Herdr, rerun ./install.sh to enable pane navigation."
+    fi
 
     install_bin_files
     install_fonts

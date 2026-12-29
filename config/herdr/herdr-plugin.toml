@@ -1,0 +1,35 @@
+id = "dotfiles.navigation"
+name = "Pane navigation"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "left"
+title = "Move left"
+contexts = ["pane"]
+command = ["../../bin/herdr-navigate", "left"]
+
+[[actions]]
+id = "down"
+title = "Move down"
+contexts = ["pane"]
+command = ["../../bin/herdr-navigate", "down"]
+
+[[actions]]
+id = "up"
+title = "Move up"
+contexts = ["pane"]
+command = ["../../bin/herdr-navigate", "up"]
+
+[[actions]]
+id = "right"
+title = "Move right"
+contexts = ["pane"]
+command = ["../../bin/herdr-navigate", "right"]
+
+[[actions]]
+id = "clear"
+title = "Send Ctrl+L"
+contexts = ["pane"]
+command = ["../../bin/herdr-navigate", "clear"]

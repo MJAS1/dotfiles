@@ -1,9 +1,13 @@
 #!/bin/sh
 
-# Herdr's Ctrl+h/j/k/l bindings pass a direction and set HERDR_ACTIVE_PANE_ID.
+# Herdr plugin actions pass a direction and set HERDR_PANE_ID.
 # Forward the key to Neovim when it's in the foreground. Otherwise, move
 # directly to the adjacent Herdr pane.
+pane=${HERDR_ACTIVE_PANE_ID:-${HERDR_PANE_ID:?Run this from Herdr}}
+herdr=${HERDR_BIN_PATH:-herdr}
+
 case "$1" in
+    clear) exec "$herdr" pane send-keys "$pane" ctrl+l ;;
     left)  key=ctrl+h ;;
     down)  key=ctrl+j ;;
     up)    key=ctrl+k ;;
@@ -11,14 +15,13 @@ case "$1" in
     *) exit 2 ;;
 esac
 
-pane=${HERDR_ACTIVE_PANE_ID:?Run this from a Herdr keybinding}
-process_info=$(herdr pane process-info --pane "$pane") || exit
+process_info=$("$herdr" pane process-info --pane "$pane") || exit
 
 if printf '%s\n' "$process_info" | jq -e '
     any(.result.process_info.foreground_processes[]?;
         .name | test("^nvim($|[-.])"))
 ' >/dev/null; then
-    exec herdr pane send-keys "$pane" "$key"
+    exec "$herdr" pane send-keys "$pane" "$key"
 fi
 
-exec herdr pane focus --pane "$pane" --direction "$1"
+exec "$herdr" pane focus --pane "$pane" --direction "$1"
